@@ -1,6 +1,8 @@
+using System;
 using System.Text;
 
-namespace GeometryDash;
+namespace GeometryDash
+{
 
 // ==================== НАСТРОЙКИ ====================
 static class Cfg
@@ -17,6 +19,11 @@ static class Cfg
 // ==================== УТИЛИТЫ ТЕРМИНАЛА ====================
 static class Tio
 {
+    // Генератор уровня (детерминированный, совместим со .NET Framework)
+    static readonly Random Rng = new Random();
+    public static int Next(int max) { return Rng.Next(max); }
+    public static int Next(int min, int max) { return Rng.Next(min, max); }
+
     public static readonly bool Ansi = !Console.IsOutputRedirected;
 
     public static void Home()
@@ -84,31 +91,31 @@ static class LevelGen
 
         while (x0 < W - 34)
         {
-            int pick = first ? 0 : Random.Shared.Next(6);
+            int pick = first ? 0 : Tio.Next(6);
             first = false;
             switch (pick)
             {
                 case 0: // одиночный шип
                     m[x0, H - 3] = CellType.Spike;
-                    x0 += 9 + Random.Shared.Next(3);
+                    x0 += 9 + Tio.Next(3);
                     break;
                 case 1: // двойной шип
                     m[x0, H - 3] = m[x0 + 1, H - 3] = CellType.Spike;
-                    x0 += 12 + Random.Shared.Next(3);
+                    x0 += 12 + Tio.Next(3);
                     break;
                 case 2: // тройной шип (нужен точный тайминг)
                     m[x0, H - 3] = m[x0 + 1, H - 3] = m[x0 + 2, H - 3] = CellType.Spike;
-                    x0 += 16 + Random.Shared.Next(3);
+                    x0 += 16 + Tio.Next(3);
                     break;
                 case 3: // ступенька-платформа
                 {
-                    int w = Random.Shared.Next(3, 6);
+                    int w = Tio.Next(3, 6);
                     for (int i = x0; i < x0 + w; i++)
                     {
                         m[i, H - 3] = CellType.Ground;
                         m[i, H - 4] = CellType.Ground;
                     }
-                    if (Random.Shared.Next(2) == 0) m[x0 + w + 5, H - 3] = CellType.Spike;
+                    if (Tio.Next(2) == 0) m[x0 + w + 5, H - 3] = CellType.Spike;
                     x0 += w + 11;
                     break;
                 }
@@ -178,4 +185,5 @@ class Program
 
         new Game().Run();
     }
+}
 }

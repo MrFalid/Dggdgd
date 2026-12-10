@@ -1,15 +1,22 @@
-# Geometry Dash — консольный клон (C# / .NET 8)
+# Geometry Dash — консольный клон (C# / .NET Framework 4.7.2)
 
 Римейк Geometry Dash в терминале: куб бежит вправо, прыгает через шипы,
 использует жёлтые пады и розовые кольца, цель — добежать до портала на 100%.
 
-## Запуск
-```bash
+## Запуск (Windows)
+Вариант 1 — Visual Studio: открой `GeometryDash/GeometryDash.csproj` (или создай
+проект Console App (.NET Framework) и подкинь туда `Program.cs` и `Game.cs`), F5.
+
+Вариант 2 — командная строка (нужен .NET SDK или MSBuild):
+```bat
 cd GeometryDash
-dotnet run -c Release
+dotnet build -c Release
+bin\Release\net472\GeometryDash.exe
 ```
-Требуется .NET SDK 8.0+. Лучше всего играется в настоящем терминале
-(Linux/macOS terminal, Windows Terminal). Размер окна ~ 70x24 символов.
+Можно просто собрать классическим csproj с TargetFramework v4.7.2 — код не
+использует ничего сверх C# 7.3 / API .NET Framework.
+
+Требуется консоль Windows (cmd/PowerShell/Windows Terminal). Размер окна ~ 70x24 символов.
 
 ## Управление
 - ПРОБЕЛ / W / ↑ — прыжок

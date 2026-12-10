@@ -1,7 +1,10 @@
+using System;
 using System.Diagnostics;
 using System.Text;
+using System.Threading;
 
-namespace GeometryDash;
+namespace GeometryDash
+{
 
 // ==================== ИГРА ====================
 class Game
@@ -328,4 +331,5 @@ class Game
                 if (At(cx, cy) == CellType.Spike) return true;
         return false;
     }
+}
 }
